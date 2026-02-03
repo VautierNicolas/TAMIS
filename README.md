@@ -1,93 +1,102 @@
-# tamis_icde
+# ASHES: Anomaly Scoring based on Historical ExtremeS
 
+This repository contains the official Python implementation of **ASHES**, the anomaly detection algorithm introduced in the paper:
 
+> **From Benchmarks to Production: Transferring Time Series Anomaly Detection Methods for Electricity Production Monitoring** > *Submitted to ICDE 2025*
 
-## Getting started
+ASHES is a lightweight, interpretable, and scalable anomaly detector designed for industrial time series. It decouples the **Extremity Rank ($K$)** from the **Relative Amplitude ($r$)** to detect both extreme events and subtle contextual anomalies within a feature space.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Prerequisite: TSB-UAD Dependency
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This implementation is built upon the architecture of the **TSB-UAD (Time Series Benchmark for Unsupervised Anomaly Detection)** library, specifically using the `DetectorB` base class.
 
-## Add your files
+To use ASHES, you must integrate it into a TSB-UAD compatible structure:
+1.  Clone or download the [TSB-UAD Repository](https://github.com/TheDatumOrg/TSB-UAD).
+2.  Place the `ashes_*.py` files in the appropriate detector directory (e.g., `TSB_UAD/models/`).
+3.  Ensure `detectorB.py` and `utils/utility.py` are accessible in your Python path, as ASHES imports them:
+    ```python
+    from .detectorB import DetectorB
+    from ..utils.utility import invert_order
+    ```
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Repository Structure
 
+The repository provides two implementations of the algorithm, tailored for different use cases:
+
+* **`ashes_continuous.py`**: A **vectorized, high-performance** implementation.
+    * *Best for:* Batch processing, retrospective analysis, and large historical datasets.
+    * *Method:* Uses efficient sorting and numpy vectorization to compute scores across the entire series at once.
+* **`ashes_online.py`**: An **iterative** implementation.
+    * *Best for:* Streaming simulations and production scenarios requiring strict "past-only" knowledge.
+    * *Method:* Computes the score for each window relative strictly to the history available at that specific time step (no look-ahead).
+
+## Installation & Requirements
+
+The code relies on standard Python data science libraries.
+
+```bash
+pip install numpy scikit-learn
 ```
-cd existing_repo
-git remote add origin https://si-devops-gitlab-ee.edf.fr/hvk-devco/DOAAT-Algos/MT/SIME/DEVCO/tamis-projets/tamis_icde.git
-git branch -M master
-git push -uf origin master
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://si-devops-gitlab-ee.edf.fr/hvk-devco/DOAAT-Algos/MT/SIME/DEVCO/tamis-projets/tamis_icde/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+ASHES expects input data `X` as a **2D numpy array** of shape `(n_samples, window_size)`. Each row represents a time series window (e.g., a daily profile of 48 points).
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 1. Feature Extraction
+ASHES automatically computes a set of 10 statistical features internally for every window (Mean, Std, Range, Max, Min, NaN count, and derivative statistics). **You do not need to pre-compute features**; simply pass the raw time series windows.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### 2. Using `ASHES_CONTINUOUS` (Batch Mode)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Use this version for fast evaluation on historical datasets.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```python
+import numpy as np
+from ashes_continuous import ASHES_CONTINUOUS
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# Generate dummy data: 100 days (samples), 48 measures per day
+X = np.random.rand(100, 48)
 
-## License
-For open source projects, say how it is licensed.
+# Initialize the detector
+# is_step=True treats data as sliding windows/steps
+detector = ASHES_CONTINUOUS(is_step=True)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+# Fit and score
+detector.fit(X)
+
+# Access scores
+# Higher scores = more abnormal
+scores = detector.decision_scores_
+print(f"Computed {len(scores)} anomaly scores.")
+```
+
+### 3. Using `ASHES_ONLINE` (Streaming Mode)
+
+Use this version to simulate a strict online environment where future data is unknown.
+
+```python
+import numpy as np
+from ashes_online import ASHES_ONLINE
+
+# Generate dummy data
+X = np.random.rand(100, 48)
+
+# Initialize the detector
+# is_online=True ensures the score depends ONLY on past data
+detector = ASHES_ONLINE(is_online=True, n_repetition=25)
+
+# Fit and score
+detector.fit(X)
+
+scores = detector.decision_scores_
+print(f"Computed {len(scores)} online anomaly scores.")
+```
+
+## Citation
+
+```bibtex
+@inproceedings{tamis2025,
+  title={From Benchmarks to Production: Transferring Time Series Anomaly Detection Methods for Electricity Production Monitoring},
+  author={Vautier, Nicolas and Caron, Paul and Xhepi, Nardi and Bizeul, Félicie and Boumghar, Manel and Degouy, Christophe and Boniol, Paul},
+  booktitle={ICDE},
+  year={2025}
+}
