@@ -14,6 +14,7 @@ To use ASHES, you must integrate it into a TSB-UAD compatible structure:
 1.  Clone or download the [TSB-UAD Repository](https://github.com/TheDatumOrg/TSB-UAD).
 2.  Place the `ashes_*.py` files in the appropriate detector directory (e.g., `TSB_UAD/models/`).
 3.  Ensure `detectorB.py` and `utils/utility.py` are accessible in your Python path, as ASHES imports them:
+   
     ```python
     from .detectorB import DetectorB
     from ..utils.utility import invert_order
