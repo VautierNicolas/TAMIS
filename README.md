@@ -44,7 +44,7 @@ pip install numpy scikit-learn
 ASHES expects input data `X` as a **2D numpy array** of shape `(n_samples, window_size)`. Each row represents a time series window (e.g., a daily profile of 48 points).
 
 ### 1. Feature Extraction
-ASHES automatically computes a set of 10 statistical features internally for every window (Mean, Std, Range, Max, Min, NaN count, and derivative statistics). **You do not need to pre-compute features**; simply pass the raw time series windows.
+ASHES automatically computes a set of 20 statistical features internally for every window. **You do not need to pre-compute features**; simply pass the raw time series windows.
 
 ### 2. Using `ASHES_CONTINUOUS` (Batch Mode)
 
