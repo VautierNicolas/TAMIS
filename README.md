@@ -9,16 +9,9 @@ ASHES is a lightweight, interpretable, and scalable anomaly detector designed fo
 ## Prerequisite: TSB-UAD Dependency
 
 This implementation is built upon the architecture of the **TSB-UAD (Time Series Benchmark for Unsupervised Anomaly Detection)** library, specifically using the `DetectorB` base class.
-
-To use ASHES, you must integrate it into a TSB-UAD compatible structure:
-1.  Clone or download the [TSB-UAD Repository](https://github.com/TheDatumOrg/TSB-UAD).
-2.  Place the `ashes_*.py` files in the appropriate detector directory (e.g., `TSB_UAD/models/`).
-3.  Ensure `detectorB.py` and `utils/utility.py` are accessible in your Python path, as ASHES imports them:
-   
-    ```python
-    from .detectorB import DetectorB
-    from ..utils.utility import invert_order
-    ```
+```bash
+pip install tsb-uad
+```
 
 ## Repository Structure
 
@@ -44,7 +37,7 @@ pip install numpy scikit-learn
 ASHES expects input data `X` as a **2D numpy array** of shape `(n_samples, window_size)`. Each row represents a time series window (e.g., a daily profile of 48 points).
 
 ### 1. Feature Extraction
-ASHES automatically computes a set of 20 statistical features internally for every window. **You do not need to pre-compute features**; simply pass the raw time series windows.
+ASHES automatically computes a set of 10 statistical features internally for every window (Mean, Std, Range, Max, Min, NaN count, and derivative statistics). **You do not need to pre-compute features**; simply pass the raw time series windows.
 
 ### 2. Using `ASHES_CONTINUOUS` (Batch Mode)
 
