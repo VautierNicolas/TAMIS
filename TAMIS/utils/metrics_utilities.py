@@ -1,7 +1,10 @@
 import os
 import pandas as pd
-from .data_utilities import get_data_path
 from .detector_utilities import get_all_detectors
+
+_this_dir = os.path.dirname(os.path.abspath(__file__))
+_base_path = os.path.abspath(os.path.join(_this_dir, '..', '..', 'data', 'TSB'))
+_metrics_path = os.path.join(_base_path, 'metrics')
 
 def get_available_metrics():
     """
@@ -17,10 +20,9 @@ def get_metric_for_all_detectors(metric):
         raise ValueError(f"Metric {metric} is not available. Choose from: {get_available_metrics()}")
 
     all_metrics_df = pd.DataFrame()
-    metrics_path = os.path.join(get_data_path(), 'metrics')
 
     for detector in get_all_detectors():
-        metric_file = os.path.join(metrics_path, detector, f"{metric}.csv")
+        metric_file = os.path.join(_metrics_path, detector, f"{metric}.csv")
         if os.path.exists(metric_file):
             df = pd.read_csv(metric_file, index_col=0)
             if all_metrics_df.empty:

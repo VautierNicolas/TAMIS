@@ -1,12 +1,15 @@
 import numpy as np
+import pandas as pd
 
-def compute_has_duplicate_min(windowed_data):
+def has_duplicate_min(x):
     """
-    For each window, checks if the minimal value is observed more than once.
+    Checks if the minimum value in a time series is observed more than once.
+
+    :param x: The time series to calculate the feature for.
+    :type x: numpy.ndarray or pandas.Series
+    :return: A boolean value indicating if the minimum value is duplicated.
+    :rtype: bool
     """
-    def has_duplicate(x):
-        if not isinstance(x, np.ndarray):
-            x = np.asarray(x)
-        return np.sum(x == np.min(x)) >= 2
-        
-    return np.apply_along_axis(has_duplicate, axis=1, arr=windowed_data)
+    if not isinstance(x, (np.ndarray, pd.Series)):
+        x = np.asarray(x)
+    return np.sum(x == np.min(x)) >= 2

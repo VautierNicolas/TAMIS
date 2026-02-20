@@ -1,11 +1,19 @@
 import numpy as np
 
-def compute_mean_change(windowed_data):
+def mean_change(x):
     """
-    Computes the mean change for each window.
+    Average over time series differences.
+
+    Returns the mean over the differences between subsequent time series values which is
+
+    .. math::
+
+        \\frac{1}{n-1} \\sum_{i=1,\\ldots, n-1}  x_{i+1} - x_{i} = \\frac{1}{n-1} (x_{n} - x_{1})
+
+    :param x: the time series to calculate the feature of
+    :type x: numpy.ndarray
+    :return: the value of this feature
+    :return type: float
     """
-    def mean_change(x):
-        x = np.asarray(x)
-        return (x[-1] - x[0]) / (len(x) - 1) if len(x) > 1 else np.nan
-        
-    return np.apply_along_axis(mean_change, axis=1, arr=windowed_data)
+    x = np.asarray(x)
+    return (x[-1] - x[0]) / (len(x) - 1) if len(x) > 1 else np.nan

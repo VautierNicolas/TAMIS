@@ -1,11 +1,14 @@
 import numpy as np
 
-def compute_last_location_of_maximum(windowed_data):
+def last_location_of_maximum(x):
     """
-    For each window, returns the relative last location of the maximum value.
+    Returns the relative last location of the maximum value of x.
+    The position is calculated relatively to the length of x.
+
+    :param x: the time series to calculate the feature of
+    :type x: numpy.ndarray
+    :return: the value of this feature
+    :return type: float
     """
-    def last_location(x):
-        x = np.asarray(x)
-        return 1.0 - np.argmax(x[::-1]) / len(x) if len(x) > 0 else np.nan
-        
-    return np.apply_along_axis(last_location, axis=1, arr=windowed_data)
+    x = np.asarray(x)
+    return 1.0 - np.argmax(x[::-1]) / len(x) if len(x) > 0 else np.nan

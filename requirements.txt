@@ -2,3 +2,6 @@ tsb-uad
 streamlit
 plotly
 tqdm
+scipy
+polars
+xgboost
