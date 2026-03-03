@@ -1,1 +1,2 @@
-The labeled dataset will be shared in this folder after the article has been validated.
+The datasets labeled Tamis can be downloaded at this link: [https://anonymous.4open.science/r/TAMIS_dataset-C5FB](https://anonymous.4open.science/r/TAMIS_dataset-C5FB).
+To view the data and PR curves, place this data in a data folder located in the same directory as app.py.
